@@ -161,7 +161,7 @@ export const VerifierLab: React.FC<VerifierLabProps> = ({ presets }) => {
             <div>
               <h3 className="panel-title">
                 <Code2 size={16} className="inline-icon text-emerald" />
-                Submitted Agent Patch (`src/interval_merge.py`)
+                Submitted Agent Patch (<code className="mono">src/interval_merge.py</code>)
               </h3>
               <p className="panel-subtitle">
                 Editable Python 3 source parsed live via <code className="mono">ast.parse</code> and
@@ -307,7 +307,12 @@ export const VerifierLab: React.FC<VerifierLabProps> = ({ presets }) => {
               </div>
 
               <div className="rule-list">
-                {result.rule_checks.map((rule) => (
+                {[...result.rule_checks]
+                  .sort((a, b) => {
+                    const rank = { fail: 0, warn: 1, pass: 2 };
+                    return rank[a.status] - rank[b.status];
+                  })
+                  .map((rule) => (
                   <div key={rule.rule_id} className={`rule-card rule-${rule.status}`}>
                     <div className="rule-card-top">
                       <div className="rule-name-wrap">
